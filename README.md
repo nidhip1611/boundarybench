@@ -23,7 +23,7 @@ BoundaryBench is a benchmark dataset of 13,000 synthetic coordinate queries acro
 
 ## Installation
 ```bash
-git clone https://github.com/nidhipandya/boundarybench.git
+git clone https://github.com/nidhip1611/boundarybench.git
 cd boundarybench
 pip install -r requirements.txt
 ```
@@ -90,19 +90,22 @@ print(result)
 
 ---
 
-## V2 evaluation (in progress, branch `v2`)
+## ICICT 2027 (release `v2.0-icict2027`)
 
-V2 re-evaluates boundary assignment **under positional error**: each benchmark point is the true location, the
-methods only see a simulated noisy report of it, and answers are scored against the true region.
-(V1 results in this README scored methods on the clean point; see `docs/EXPERIMENTS.md`.)
+This release is the code, synthetic benchmark, Census geocoder outputs, and result tables for the ICICT 2027 paper on Census Bureau geocodes and reference-point tract disagreement. The BoundarySafe numbers above are the earlier v1 study; they are not the census-tract results in that paper.
+
+Published tables are already in `results/*/summary.txt`. Supplementary tables S1–S7 are in `docs/SUPPLEMENT.md`. Raw geocoder outputs (public open-data street addresses) are in `data/geocoder_outputs/`.
 
 ```bash
-git clone -b v2 https://github.com/nidhip1611/boundarybench.git && cd boundarybench
+git clone --branch v2.0-icict2027 https://github.com/nidhip1611/boundarybench.git
+cd boundarybench
 pip install -r requirements.txt
-export BB_WORK=/path/to/work          # must contain tiger2025/{COUNTY,ZCTA520,TRACT} (TIGER/Line 2025)
+export BB_WORK=/path/to/work    # must contain tiger2025/{COUNTY,ZCTA520,TRACT} (TIGER/Line 2025)
 python experiments/exp01_v2_main.py --quick   # smoke test
-python experiments/run_all.py                 # EXP01–EXP04; results/<exp>/summary.txt
+python experiments/run_all.py                 # EXP01–EXP28; writes results/<experiment>/summary.txt
 ```
+
+TIGER/Line shapefiles are not in the repository. Several real-data scripts also download Census TIGER edges or address-source files and call the public Census Geocoder; the geocoder response files used for the paper are the CSVs already in `data/geocoder_outputs/`. The full script list is `experiments/run_all.py`. Experiment index: `docs/EXPERIMENTS.md`. Colab smoke path: `notebooks/BoundaryBench_V2_colab.ipynb`.
 
 | Experiment | Script | Results |
 |---|---|---|
@@ -110,8 +113,7 @@ python experiments/run_all.py                 # EXP01–EXP04; results/<exp>/sum
 | EXP02 straight-boundary theory + local geometry | `experiments/exp02_geometry.py` | `results/v2_geometry/` |
 | EXP03 Gaussian-weighted overlay | `experiments/exp03_gaussian_overlay.py` | `results/v2_gaussian/` |
 | EXP04 real geocoding error, NYC (RQ4) | `experiments/exp04_nyc_real.py` | `results/v2_nyc/` |
-
-Colab: `notebooks/BoundaryBench_V2_colab.ipynb`. Experiment log and design decisions: `docs/EXPERIMENTS.md`.
+| EXP09–EXP28 census tract, block-face, direction, Utah, and national runs | `experiments/exp09_nyc_streets.py` … `experiments/exp28_unique_address_bootstrap.py` | `results/v2_*` |
 
 ## Dataset Summary
 
@@ -158,16 +160,17 @@ Colab: `notebooks/BoundaryBench_V2_colab.ipynb`. Experiment log and design decis
 
 ---
 
-## Reproduce Results
+## Reproduce the v1 synthetic benchmark
+
+The steps below check the earlier 13,000-point dataset, not the ICICT 2027 census-tract tables (those are under `results/`).
 
 1. **Verify dataset:**
 ```bash
 python src/verify_boundarybench.py
 ```
 
-2. **View evaluation results:**
+2. **View the v1 evaluation outputs:**
 ```bash
-# Results are in outputs/
 ls outputs/
 ```
 
